@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "name": "One Bad Wheel",
+  "theme": "nyc",
+  "width": 17,
+  "height": 21,
+  "spawn": [
+    8,
+    19
+  ],
+  "exit": [
+    9,
+    1
+  ],
+  "checkpoints": [
+    [
+      8,
+      9
+    ]
+  ],
+  "draw_distance": 22,
+  "hint": "Watch the skid marks. Cut behind the cart as it turns.",
+  "objects": [
+    {
+      "id": "act1_city_prop_0",
+      "type": "city_prop",
+      "pos": [
+        4,
+        18
+      ],
+      "variant": "pizza_cart",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_1",
+      "type": "city_prop",
+      "pos": [
+        12,
+        15
+      ],
+      "variant": "pizza_cart",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_2",
+      "type": "city_prop",
+      "pos": [
+        12,
+        19
+      ],
+      "variant": "newsstand",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_3",
+      "type": "city_prop",
+      "pos": [
+        3,
+        17
+      ],
+      "variant": "newsstand",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_4",
+      "type": "city_prop",
+      "pos": [
+        7,
+        18
+      ],
+      "variant": "traffic_cone",
+      "rotation": 0,
+      "solid": false
+    },
+    {
+      "id": "act1_city_prop_5",
+      "type": "city_prop",
+      "pos": [
+        9,
+        18
+      ],
+      "variant": "traffic_cone",
+      "rotation": 0,
+      "solid": false
+    },
+    {
+      "id": "act1_city_prop_6",
+      "type": "city_prop",
+      "pos": [
+        4,
+        13
+      ],
+      "variant": "traffic_cone",
+      "rotation": 0,
+      "solid": false
+    },
+    {
+      "id": "act1_city_prop_7",
+      "type": "city_prop",
+      "pos": [
+        11,
+        13
+      ],
+      "variant": "traffic_cone",
+      "rotation": 0,
+      "solid": false
+    },
+    {
+      "id": "act1_city_prop_8",
+      "type": "city_prop",
+      "pos": [
+        6,
+        15
+      ],
+      "variant": "manhole",
+      "rotation": 0,
+      "solid": false
+    },
+    {
+      "id": "act1_city_prop_9",
+      "type": "city_prop",
+      "pos": [
+        10,
+        17
+      ],
+      "variant": "manhole",
+      "rotation": 0,
+      "solid": false
+    },
+    {
+      "id": "act1_city_prop_10",
+      "type": "city_prop",
+      "pos": [
+        5,
+        10
+      ],
+      "variant": "manhole",
+      "rotation": 0,
+      "solid": false
+    },
+    {
+      "id": "act1_city_prop_11",
+      "type": "city_prop",
+      "pos": [
+        3,
+        9
+      ],
+      "variant": "bench",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_12",
+      "type": "city_prop",
+      "pos": [
+        13,
+        9
+      ],
+      "variant": "bench",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_roach_13",
+      "type": "roach",
+      "pos": [
+        4,
+        3
+      ],
+      "behavior": "patrol",
+      "waypoints": [
+        [
+          12,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "speed": 4.2
+    },
+    {
+      "id": "act1_city_prop_14",
+      "type": "city_prop",
+      "pos": [
+        4,
+        5
+      ],
+      "variant": "dumpster",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_15",
+      "type": "city_prop",
+      "pos": [
+        12,
+        5
+      ],
+      "variant": "dumpster",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_16",
+      "type": "city_prop",
+      "pos": [
+        6,
+        1
+      ],
+      "variant": "mailbox",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_city_prop_17",
+      "type": "city_prop",
+      "pos": [
+        11,
+        1
+      ],
+      "variant": "mailbox",
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "act1_tree_18",
+      "type": "tree",
+      "pos": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "act1_tree_19",
+      "type": "tree",
+      "pos": [
+        14,
+        2
+      ]
+    },
+    {
+      "id": "act1_tree_20",
+      "type": "tree",
+      "pos": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "act1_tree_21",
+      "type": "tree",
+      "pos": [
+        14,
+        10
+      ]
+    }
+  ],
+  "tile_colors": {
+    "5,17": "f2dcba",
+    "6,17": "f2dcba",
+    "7,17": "f2dcba",
+    "8,17": "f2dcba",
+    "9,17": "f2dcba",
+    "10,17": "f2dcba",
+    "11,17": "f2dcba",
+    "5,18": "f2dcba",
+    "6,18": "f2dcba",
+    "7,18": "f2dcba",
+    "8,18": "f2dcba",
+    "9,18": "f2dcba",
+    "10,18": "f2dcba",
+    "11,18": "f2dcba",
+    "6,9": "bfece1",
+    "7,9": "bfece1",
+    "8,9": "bfece1",
+    "9,9": "bfece1",
+    "10,9": "bfece1",
+    "4,7": "f2dcba",
+    "5,7": "f2dcba",
+    "6,7": "f2dcba",
+    "7,7": "f2dcba",
+    "8,7": "f2dcba",
+    "9,7": "f2dcba",
+    "10,7": "f2dcba",
+    "11,7": "f2dcba",
+    "12,7": "f2dcba"
+  },
+  "sideshow": [
+    {
+      "type": "cart",
+      "path": [
+        [
+          12,
+          17
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          4,
+          15
+        ]
+      ],
+      "speed": 3.6,
+      "phase": 0.055
+    },
+    {
+      "type": "cart",
+      "path": [
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "speed": 4.4,
+      "phase": 0.31
+    }
+  ],
+  "crossings": [
+    5,
+    10
+  ],
+  "traffic": [
+    {
+      "row": 12,
+      "direction": 1,
+      "speed": 6.8,
+      "spacing": 11,
+      "offset": 4,
+      "vehicles": [
+        "taxi",
+        "sedan"
+      ]
+    },
+    {
+      "row": 11,
+      "direction": -1,
+      "speed": 5.8,
+      "spacing": 12,
+      "offset": 8,
+      "vehicles": [
+        "truck",
+        "taxi"
+      ]
+    }
+  ],
+  "tiles": [
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "path", "wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "wall", "floor", "floor", "floor", "wall", "wall", "wall", "floor", "floor", "floor", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "wall", "floor", "floor", "floor", "wall", "wall", "wall", "floor", "floor", "floor", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "wall", "path", "path", "path", "path", "path", "path", "path", "path", "path", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "path", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "path", "path", "path", "path", "path", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "wall"],
+    ["wall", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "road", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "path", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "path", "path", "wall", "path", "wall", "path", "path", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "floor", "floor", "path", "path", "path", "path", "path", "path", "path", "floor", "floor", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "floor", "floor", "path", "path", "path", "path", "path", "path", "path", "floor", "floor", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"]
+  ]
+}

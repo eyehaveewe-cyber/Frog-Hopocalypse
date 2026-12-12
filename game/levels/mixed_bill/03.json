@@ -1,0 +1,506 @@
+{
+  "version": 1,
+  "name": "Two Logs Short",
+  "theme": "honduras",
+  "width": 17,
+  "height": 23,
+  "spawn": [
+    5,
+    21
+  ],
+  "exit": [
+    4,
+    1
+  ],
+  "checkpoints": [
+    [
+      10,
+      10
+    ]
+  ],
+  "draw_distance": 22,
+  "hint": "Ride the current sideways. The last two logs run against each other.",
+  "objects": [
+    {
+      "id": "act3_critter_0",
+      "type": "critter",
+      "pos": [
+        10,
+        18
+      ],
+      "behavior": "patrol",
+      "waypoints": [
+        [
+          3,
+          18
+        ],
+        [
+          10,
+          18
+        ]
+      ],
+      "speed": 4.5
+    },
+    {
+      "id": "act3_log_1",
+      "type": "log",
+      "pos": [
+        1,
+        17
+      ],
+      "direction": 1,
+      "length": 3.7,
+      "speed": 3.5
+    },
+    {
+      "id": "act3_log_2",
+      "type": "log",
+      "pos": [
+        7,
+        17
+      ],
+      "direction": 1,
+      "length": 3.7,
+      "speed": 3.5
+    },
+    {
+      "id": "act3_log_3",
+      "type": "log",
+      "pos": [
+        13,
+        17
+      ],
+      "direction": 1,
+      "length": 3.7,
+      "speed": 3.5
+    },
+    {
+      "id": "act3_log_4",
+      "type": "log",
+      "pos": [
+        2,
+        13
+      ],
+      "direction": -1,
+      "length": 3.3,
+      "speed": 3.8
+    },
+    {
+      "id": "act3_log_5",
+      "type": "log",
+      "pos": [
+        8,
+        13
+      ],
+      "direction": -1,
+      "length": 3.3,
+      "speed": 3.8
+    },
+    {
+      "id": "act3_log_6",
+      "type": "log",
+      "pos": [
+        14,
+        13
+      ],
+      "direction": -1,
+      "length": 3.3,
+      "speed": 3.8
+    },
+    {
+      "id": "act3_log_7",
+      "type": "log",
+      "pos": [
+        1,
+        7
+      ],
+      "direction": 1,
+      "length": 3.9,
+      "speed": 3.3
+    },
+    {
+      "id": "act3_log_8",
+      "type": "log",
+      "pos": [
+        7,
+        7
+      ],
+      "direction": 1,
+      "length": 3.9,
+      "speed": 3.3
+    },
+    {
+      "id": "act3_log_9",
+      "type": "log",
+      "pos": [
+        13,
+        7
+      ],
+      "direction": 1,
+      "length": 3.9,
+      "speed": 3.3
+    },
+    {
+      "id": "act3_log_10",
+      "type": "log",
+      "pos": [
+        3.5,
+        6
+      ],
+      "direction": -1,
+      "length": 3.9,
+      "speed": 3.6
+    },
+    {
+      "id": "act3_log_11",
+      "type": "log",
+      "pos": [
+        10.5,
+        6
+      ],
+      "direction": -1,
+      "length": 3.9,
+      "speed": 3.6
+    },
+    {
+      "id": "act3_log_12",
+      "type": "log",
+      "pos": [
+        15.5,
+        6
+      ],
+      "direction": -1,
+      "length": 3.9,
+      "speed": 3.6
+    },
+    {
+      "id": "act3_critter_13",
+      "type": "critter",
+      "pos": [
+        8,
+        8
+      ],
+      "behavior": "patrol",
+      "waypoints": [
+        [
+          12,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "speed": 3.8
+    },
+    {
+      "id": "act3_critter_14",
+      "type": "critter",
+      "pos": [
+        5,
+        3
+      ],
+      "behavior": "patrol",
+      "waypoints": [
+        [
+          11,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "speed": 4.6
+    },
+    {
+      "id": "act3_tree_15",
+      "type": "tree",
+      "pos": [
+        1,
+        20
+      ]
+    },
+    {
+      "id": "act3_tree_16",
+      "type": "tree",
+      "pos": [
+        3,
+        21
+      ]
+    },
+    {
+      "id": "act3_tree_17",
+      "type": "tree",
+      "pos": [
+        12,
+        20
+      ]
+    },
+    {
+      "id": "act3_tree_18",
+      "type": "tree",
+      "pos": [
+        15,
+        21
+      ]
+    },
+    {
+      "id": "act3_tree_19",
+      "type": "tree",
+      "pos": [
+        2,
+        16
+      ]
+    },
+    {
+      "id": "act3_tree_20",
+      "type": "tree",
+      "pos": [
+        14,
+        16
+      ]
+    },
+    {
+      "id": "act3_tree_21",
+      "type": "tree",
+      "pos": [
+        2,
+        12
+      ]
+    },
+    {
+      "id": "act3_tree_22",
+      "type": "tree",
+      "pos": [
+        14,
+        12
+      ]
+    },
+    {
+      "id": "act3_tree_23",
+      "type": "tree",
+      "pos": [
+        3,
+        10
+      ]
+    },
+    {
+      "id": "act3_tree_24",
+      "type": "tree",
+      "pos": [
+        1,
+        9
+      ]
+    },
+    {
+      "id": "act3_tree_25",
+      "type": "tree",
+      "pos": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "act3_tree_26",
+      "type": "tree",
+      "pos": [
+        14,
+        5
+      ]
+    },
+    {
+      "id": "act3_tree_27",
+      "type": "tree",
+      "pos": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "act3_tree_28",
+      "type": "tree",
+      "pos": [
+        12,
+        2
+      ]
+    },
+    {
+      "id": "act3_tree_29",
+      "type": "tree",
+      "pos": [
+        15,
+        1
+      ]
+    },
+    {
+      "id": "act3_pillar_30",
+      "type": "pillar",
+      "pos": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "act3_pillar_31",
+      "type": "pillar",
+      "pos": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": "act3_pillar_32",
+      "type": "pillar",
+      "pos": [
+        3,
+        9
+      ]
+    },
+    {
+      "id": "act3_pillar_33",
+      "type": "pillar",
+      "pos": [
+        12,
+        9
+      ]
+    },
+    {
+      "id": "act3_pillar_34",
+      "type": "pillar",
+      "pos": [
+        8,
+        20
+      ]
+    },
+    {
+      "id": "act3_decoration_35",
+      "type": "decoration",
+      "pos": [
+        7,
+        21
+      ]
+    },
+    {
+      "id": "act3_decoration_36",
+      "type": "decoration",
+      "pos": [
+        4,
+        16
+      ]
+    },
+    {
+      "id": "act3_decoration_37",
+      "type": "decoration",
+      "pos": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "act3_decoration_38",
+      "type": "decoration",
+      "pos": [
+        14,
+        3
+      ]
+    },
+    {
+      "id": "act3_decoration_39",
+      "type": "decoration",
+      "pos": [
+        11,
+        5
+      ]
+    },
+    {
+      "id": "act3_backdrop_40",
+      "type": "backdrop",
+      "pos": [
+        1,
+        -9
+      ],
+      "backdrop_kind": "moss_tree",
+      "backdrop_scale": 76,
+      "backdrop_distance": 460
+    },
+    {
+      "id": "act3_backdrop_41",
+      "type": "backdrop",
+      "pos": [
+        15,
+        -11
+      ],
+      "backdrop_kind": "heron",
+      "backdrop_scale": 61,
+      "backdrop_distance": 410
+    }
+  ],
+  "tile_colors": {
+    "4,18": "fae5bc",
+    "5,18": "fae5bc",
+    "6,18": "fae5bc",
+    "4,19": "fae5bc",
+    "5,19": "fae5bc",
+    "6,19": "fae5bc",
+    "4,20": "fae5bc",
+    "5,20": "fae5bc",
+    "6,20": "fae5bc",
+    "4,21": "fae5bc",
+    "5,21": "fae5bc",
+    "6,21": "fae5bc",
+    "6,14": "f5d080",
+    "7,14": "f5d080",
+    "9,9": "a8dfda",
+    "10,9": "a8dfda",
+    "11,9": "a8dfda",
+    "9,10": "a8dfda",
+    "10,10": "a8dfda",
+    "11,10": "a8dfda"
+  },
+  "sideshow": [
+    {
+      "type": "cup",
+      "pos": [
+        6,
+        15
+      ],
+      "period": 3.5,
+      "phase": 0.02
+    },
+    {
+      "type": "cup",
+      "pos": [
+        7,
+        15
+      ],
+      "period": 3.5,
+      "phase": 0.48
+    }
+  ],
+  "tiles": [
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "wall"],
+    ["wall", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "water", "water", "floor", "floor", "floor", "floor", "floor", "water", "water", "water", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "water", "water", "floor", "path", "path", "path", "floor", "water", "water", "water", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "water", "water", "floor", "path", "path", "path", "floor", "water", "water", "water", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "path", "wall", "wall", "wall", "path", "path", "path", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "path", "path", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "path", "path", "path", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "water", "wall"],
+    ["wall", "floor", "floor", "floor", "path", "path", "path", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "path", "path", "path", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "path", "path", "path", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "path", "path", "path", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"]
+  ]
+}

@@ -60,8 +60,8 @@ func death_cue(reason: String, cause: String) -> String:
 	if rng.randf() < 0.06:
 		return "busted"
 	match reason:
-		"SPIKED!": return "busted"
-		"SQUISHED!": return "splatted"
+		"SPIKED!", "CAUGHT!", "SHORTCHANGED!": return "busted"
+		"SQUISHED!", "CARTED!": return "splatted"
 		"HIT!": return "dartsploded"
 		"SPLASHED!":
 			if rng.randf() < 0.18:

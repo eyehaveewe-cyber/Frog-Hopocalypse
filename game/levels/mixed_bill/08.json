@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "name": "After You",
+  "theme": "egypt",
+  "width": 21,
+  "height": 23,
+  "spawn": [
+    10,
+    21
+  ],
+  "exit": [
+    10,
+    1
+  ],
+  "checkpoints": [
+    [
+      8,
+      11
+    ]
+  ],
+  "draw_distance": 22,
+  "hint": "Stop to freeze everything. Spend a few steps in a side alcove to change the timing.",
+  "objects": [
+    {
+      "id": "act8_critter_0",
+      "type": "critter",
+      "pos": [
+        5,
+        18
+      ],
+      "behavior": "patrol",
+      "waypoints": [
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          18
+        ]
+      ],
+      "speed": 4.7
+    },
+    {
+      "id": "act8_emitter_1",
+      "type": "emitter",
+      "pos": [
+        5,
+        15
+      ],
+      "rotation": 270,
+      "interval": 1.65
+    },
+    {
+      "id": "act8_emitter_2",
+      "type": "emitter",
+      "pos": [
+        15,
+        16
+      ],
+      "rotation": 90,
+      "interval": 1.8
+    },
+    {
+      "id": "act8_critter_3",
+      "type": "critter",
+      "pos": [
+        4,
+        10
+      ],
+      "behavior": "patrol",
+      "waypoints": [
+        [
+          9,
+          10
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "speed": 4.8
+    },
+    {
+      "id": "act8_emitter_4",
+      "type": "emitter",
+      "pos": [
+        4,
+        5
+      ],
+      "rotation": 270,
+      "interval": 1.6
+    },
+    {
+      "id": "act8_emitter_5",
+      "type": "emitter",
+      "pos": [
+        16,
+        7
+      ],
+      "rotation": 90,
+      "interval": 1.5
+    },
+    {
+      "id": "act8_critter_6",
+      "type": "critter",
+      "pos": [
+        5,
+        3
+      ],
+      "behavior": "patrol",
+      "waypoints": [
+        [
+          15,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "speed": 5
+    },
+    {
+      "id": "act8_pillar_7",
+      "type": "pillar",
+      "pos": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "act8_pillar_8",
+      "type": "pillar",
+      "pos": [
+        8,
+        1
+      ]
+    },
+    {
+      "id": "act8_pillar_9",
+      "type": "pillar",
+      "pos": [
+        12,
+        1
+      ]
+    },
+    {
+      "id": "act8_pillar_10",
+      "type": "pillar",
+      "pos": [
+        16,
+        1
+      ]
+    },
+    {
+      "id": "act8_pillar_11",
+      "type": "pillar",
+      "pos": [
+        7,
+        6
+      ]
+    },
+    {
+      "id": "act8_pillar_12",
+      "type": "pillar",
+      "pos": [
+        13,
+        6
+      ]
+    },
+    {
+      "id": "act8_pillar_13",
+      "type": "pillar",
+      "pos": [
+        3,
+        11
+      ]
+    },
+    {
+      "id": "act8_pillar_14",
+      "type": "pillar",
+      "pos": [
+        17,
+        11
+      ]
+    },
+    {
+      "id": "act8_pillar_15",
+      "type": "pillar",
+      "pos": [
+        4,
+        13
+      ]
+    },
+    {
+      "id": "act8_pillar_16",
+      "type": "pillar",
+      "pos": [
+        16,
+        13
+      ]
+    },
+    {
+      "id": "act8_pillar_17",
+      "type": "pillar",
+      "pos": [
+        6,
+        20
+      ]
+    },
+    {
+      "id": "act8_pillar_18",
+      "type": "pillar",
+      "pos": [
+        14,
+        20
+      ]
+    },
+    {
+      "id": "act8_tree_19",
+      "type": "tree",
+      "pos": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "act8_tree_20",
+      "type": "tree",
+      "pos": [
+        18,
+        2
+      ]
+    },
+    {
+      "id": "act8_tree_21",
+      "type": "tree",
+      "pos": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "act8_tree_22",
+      "type": "tree",
+      "pos": [
+        18,
+        10
+      ]
+    },
+    {
+      "id": "act8_tree_23",
+      "type": "tree",
+      "pos": [
+        3,
+        21
+      ]
+    },
+    {
+      "id": "act8_tree_24",
+      "type": "tree",
+      "pos": [
+        17,
+        21
+      ]
+    },
+    {
+      "id": "act8_decoration_25",
+      "type": "decoration",
+      "pos": [
+        6,
+        2
+      ]
+    },
+    {
+      "id": "act8_decoration_26",
+      "type": "decoration",
+      "pos": [
+        14,
+        2
+      ]
+    },
+    {
+      "id": "act8_decoration_27",
+      "type": "decoration",
+      "pos": [
+        5,
+        13
+      ]
+    },
+    {
+      "id": "act8_decoration_28",
+      "type": "decoration",
+      "pos": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "act8_decoration_29",
+      "type": "decoration",
+      "pos": [
+        7,
+        21
+      ]
+    },
+    {
+      "id": "act8_decoration_30",
+      "type": "decoration",
+      "pos": [
+        13,
+        21
+      ]
+    },
+    {
+      "id": "act8_backdrop_31",
+      "type": "backdrop",
+      "pos": [
+        9,
+        -9
+      ],
+      "backdrop_kind": "pyramid",
+      "backdrop_scale": 94,
+      "backdrop_distance": 420
+    },
+    {
+      "id": "act8_landmark_32",
+      "type": "landmark",
+      "pos": [
+        1,
+        5
+      ],
+      "landmark_kind": "osiris",
+      "landmark_scale": 0.72
+    },
+    {
+      "id": "act8_landmark_33",
+      "type": "landmark",
+      "pos": [
+        19,
+        5
+      ],
+      "landmark_kind": "osiris",
+      "landmark_scale": 0.72
+    }
+  ],
+  "tile_colors": {
+    "8,18": "f5d39a",
+    "9,18": "f5d39a",
+    "10,18": "f5d39a",
+    "11,18": "f5d39a",
+    "12,18": "f5d39a",
+    "8,19": "f5d39a",
+    "9,19": "f5d39a",
+    "10,19": "f5d39a",
+    "11,19": "f5d39a",
+    "12,19": "f5d39a",
+    "8,20": "f5d39a",
+    "9,20": "f5d39a",
+    "10,20": "f5d39a",
+    "11,20": "f5d39a",
+    "12,20": "f5d39a",
+    "8,21": "f5d39a",
+    "9,21": "f5d39a",
+    "10,21": "f5d39a",
+    "11,21": "f5d39a",
+    "12,21": "f5d39a",
+    "3,11": "a6e4d8",
+    "4,11": "a6e4d8",
+    "5,11": "a6e4d8",
+    "6,11": "a6e4d8",
+    "7,11": "a6e4d8",
+    "8,11": "a6e4d8",
+    "9,11": "a6e4d8",
+    "10,11": "a6e4d8",
+    "11,11": "a6e4d8",
+    "12,11": "a6e4d8",
+    "13,11": "a6e4d8",
+    "14,11": "a6e4d8",
+    "15,11": "a6e4d8",
+    "16,11": "a6e4d8",
+    "17,11": "a6e4d8",
+    "5,5": "f6c896",
+    "6,5": "f6c896",
+    "5,6": "f6c896",
+    "6,6": "f6c896",
+    "5,7": "f6c896",
+    "6,7": "f6c896",
+    "5,8": "f6c896",
+    "6,8": "f6c896",
+    "14,5": "f6c896",
+    "15,5": "f6c896",
+    "14,6": "f6c896",
+    "15,6": "f6c896",
+    "14,7": "f6c896",
+    "15,7": "f6c896",
+    "14,8": "f6c896",
+    "15,8": "f6c896"
+  },
+  "move_with_me": true,
+  "sideshow": [
+    {
+      "type": "cup",
+      "pos": [
+        8,
+        19
+      ],
+      "period": 3.2,
+      "phase": 0.13
+    },
+    {
+      "type": "cup",
+      "pos": [
+        12,
+        19
+      ],
+      "period": 3.2,
+      "phase": 0.65
+    },
+    {
+      "type": "cup",
+      "pos": [
+        5,
+        7
+      ],
+      "period": 2.75,
+      "phase": 0.11
+    },
+    {
+      "type": "cup",
+      "pos": [
+        6,
+        7
+      ],
+      "period": 2.75,
+      "phase": 0.6
+    },
+    {
+      "type": "cup",
+      "pos": [
+        14,
+        6
+      ],
+      "period": 2.75,
+      "phase": 0.32
+    },
+    {
+      "type": "cup",
+      "pos": [
+        15,
+        6
+      ],
+      "period": 2.75,
+      "phase": 0.81
+    },
+    {
+      "type": "cup",
+      "pos": [
+        10,
+        2
+      ],
+      "period": 2.6,
+      "phase": 0.25
+    }
+  ],
+  "tiles": [
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "path", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "path", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "water", "water", "water", "floor", "path", "path", "floor", "wall", "wall", "wall", "wall", "wall", "floor", "path", "path", "floor", "water", "water", "water", "wall"],
+    ["wall", "water", "water", "water", "floor", "path", "path", "floor", "wall", "wall", "wall", "wall", "wall", "floor", "path", "path", "floor", "water", "water", "water", "wall"],
+    ["wall", "water", "water", "water", "floor", "path", "path", "floor", "wall", "wall", "wall", "wall", "wall", "floor", "path", "path", "floor", "water", "water", "water", "wall"],
+    ["wall", "water", "water", "water", "floor", "path", "path", "floor", "wall", "wall", "wall", "wall", "wall", "floor", "path", "path", "floor", "water", "water", "water", "wall"],
+    ["wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "path", "path", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "path", "path", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall", "wall", "wall", "wall", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "path", "path", "path", "path", "path", "path", "path", "wall", "wall", "wall", "wall", "path", "path", "path", "path", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "wall", "wall", "path", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "wall", "wall", "path", "path", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "water", "water", "water", "water", "floor", "floor", "floor", "water", "water", "water", "water", "water", "floor", "floor", "floor", "water", "water", "water", "water", "wall"],
+    ["wall", "water", "water", "water", "water", "floor", "floor", "floor", "water", "water", "water", "water", "water", "floor", "floor", "floor", "water", "water", "water", "water", "wall"],
+    ["wall", "water", "water", "water", "water", "floor", "floor", "floor", "water", "water", "water", "water", "water", "floor", "floor", "floor", "water", "water", "water", "water", "wall"],
+    ["wall", "water", "water", "water", "water", "floor", "floor", "floor", "path", "path", "path", "path", "path", "floor", "floor", "floor", "water", "water", "water", "water", "wall"],
+    ["wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "path", "cheese_wall", "cheese_wall", "cheese_wall", "path", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "cheese_wall", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "path", "path", "path", "path", "path", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "path", "path", "path", "path", "path", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"]
+  ]
+}

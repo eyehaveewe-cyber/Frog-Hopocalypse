@@ -24,6 +24,8 @@ static func cards(level: Dictionary) -> Array:
  if level.has("city_journey"):
   if level.city_journey.get("movement") == "skate":
    result.append({"id":"city-skate-v3","title":"TAKE THE BOARD","body":"WASD / arrows steer and push. Shift or Brake slows you down. Space or Jump ollies. While airborne, press left or right for a trick. Approach ramps straight with speed; hold G or Grind near an aligned rail to latch. Watch for other riders. Flags are retry checkpoints."})
+  elif level.city_journey.get("islands",[]).size()>0 and not level.get("sideshow",[]).is_empty():
+   result.append({"id":"salt-ice-v1","title":"SALT THE CORNERS","body":"Coast on ice. Steer into the next turn early, or hold Shift / Brake. The tan patches give you grip. Watch the skaters as they round the bend."})
   elif level.city_journey.get("islands",[]).size()>0:
    result.append({"id":"city-ice-v1","title":"FROZEN BLOCKS","body":"The district is ice. Momentum continues after you release a direction. Counter-steer or hold Shift / Brake to stop before water. Tan islands give dry footing; skateboarders stay on them while roaches and ice dancers cross the ice. Flags save retry points."})
   else:
@@ -42,3 +44,17 @@ static func cards(level: Dictionary) -> Array:
  if level.get("move_with_me", false):
   result.append({"id":"move-with-me-v1", "title":"MOVE WITH ME", "body":"Stop to freeze the hazards. They move when you move."})
  return result
+
+# Put crossing cues on the Rules button without adding mandatory stops.
+static func obstacle_cards(level: Dictionary) -> Array:
+ var cards := []
+ var side: Array = level.get("sideshow", [])
+ if side.any(func(item): return item.type == "cart"):
+  cards.append({"id":"bad-wheel-v1","title":"ONE BAD WHEEL","body":"The cart turns at the skid marks and doubles back at each end. Cross behind the basket."})
+ if side.any(func(item): return item.type == "cup"):
+  var rhythm := "Each hop turns the clock." if level.get("game_mode") == "tile" else "Walking turns the clock."
+  var timing := rhythm if level.get("move_with_me",false) else "You can wait for it to lift."
+  cards.append({"id":"cup-v1","title":"YOU’RE THE PEA","body":"A shrinking ring means the cup is about to drop. Stay off its tile while it’s down. " + timing})
+ if not level.get("pitches",[]).is_empty():
+  cards.append({"id":"penny-v1","title":"KEEP THE CHANGE","body":"The monkey’s coin lands on one dot, then bounces to two. You can pass underneath it between landings."})
+ return cards

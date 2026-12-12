@@ -1,0 +1,880 @@
+{
+  "version": 1,
+  "name": "Salt the Corners",
+  "theme": "nyc",
+  "width": 25,
+  "height": 31,
+  "spawn": [
+    6,
+    27
+  ],
+  "exit": [
+    8,
+    3
+  ],
+  "objects": [
+    {
+      "id": "tree-0",
+      "type": "tree",
+      "pos": [
+        1,
+        18
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-1",
+      "type": "tree",
+      "pos": [
+        1,
+        26
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-2",
+      "type": "tree",
+      "pos": [
+        14,
+        24
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-3",
+      "type": "tree",
+      "pos": [
+        23,
+        13
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-4",
+      "type": "tree",
+      "pos": [
+        23,
+        18
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "pillar-1-22",
+      "type": "pillar",
+      "pos": [
+        1,
+        22
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-1-24",
+      "type": "pillar",
+      "pos": [
+        1,
+        24
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-11-24",
+      "type": "pillar",
+      "pos": [
+        11,
+        24
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-23-16",
+      "type": "pillar",
+      "pos": [
+        23,
+        16
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-9",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        1,
+        20
+      ],
+      "rotation": -90,
+      "solid": true
+    },
+    {
+      "id": "prop-10",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        1,
+        23
+      ],
+      "rotation": -90,
+      "solid": true
+    },
+    {
+      "id": "prop-11",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        23,
+        15
+      ],
+      "rotation": 90,
+      "solid": true
+    },
+    {
+      "id": "prop-12",
+      "type": "city_prop",
+      "variant": "newsstand",
+      "pos": [
+        12,
+        24
+      ],
+      "rotation": 90,
+      "solid": true
+    },
+    {
+      "id": "prop-13",
+      "type": "city_prop",
+      "variant": "pizza_cart",
+      "pos": [
+        13,
+        23
+      ],
+      "rotation": 180,
+      "solid": true
+    },
+    {
+      "id": "south-0",
+      "type": "skater",
+      "pos": [
+        2.75,
+        24
+      ],
+      "rotation": 0,
+      "solid": false,
+      "speed": 4.5,
+      "variant": 0,
+      "route": [
+        {
+          "pos": [
+            2.75,
+            24
+          ],
+          "height": 0,
+          "trick": "push"
+        },
+        {
+          "pos": [
+            9.25,
+            24
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            9.25,
+            22
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            2.75,
+            22
+          ],
+          "height": 0,
+          "trick": "push"
+        }
+      ],
+      "ice_skater": true
+    },
+    {
+      "id": "south-2",
+      "type": "skater",
+      "pos": [
+        9.25,
+        22
+      ],
+      "rotation": 0,
+      "solid": false,
+      "speed": 4.5,
+      "variant": 2,
+      "route": [
+        {
+          "pos": [
+            9.25,
+            22
+          ],
+          "height": 0,
+          "trick": "push"
+        },
+        {
+          "pos": [
+            2.75,
+            22
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            2.75,
+            24
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            9.25,
+            24
+          ],
+          "height": 0,
+          "trick": "push"
+        }
+      ],
+      "ice_skater": true
+    },
+    {
+      "id": "west-0",
+      "type": "skater",
+      "pos": [
+        14,
+        5.75
+      ],
+      "rotation": 0,
+      "solid": false,
+      "speed": 3.7,
+      "variant": 0,
+      "route": [
+        {
+          "pos": [
+            14,
+            5.75
+          ],
+          "height": 0,
+          "trick": "push"
+        },
+        {
+          "pos": [
+            14,
+            9.25
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            11,
+            9.25
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            11,
+            5.75
+          ],
+          "height": 0,
+          "trick": "push"
+        }
+      ],
+      "ice_skater": true
+    },
+    {
+      "id": "west-2",
+      "type": "skater",
+      "pos": [
+        11,
+        9.25
+      ],
+      "rotation": 0,
+      "solid": false,
+      "speed": 3.7,
+      "variant": 2,
+      "route": [
+        {
+          "pos": [
+            11,
+            9.25
+          ],
+          "height": 0,
+          "trick": "push"
+        },
+        {
+          "pos": [
+            11,
+            5.75
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            14,
+            5.75
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            14,
+            9.25
+          ],
+          "height": 0,
+          "trick": "push"
+        }
+      ],
+      "ice_skater": true
+    },
+    {
+      "id": "tree-18",
+      "type": "tree",
+      "pos": [
+        4,
+        29
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-19",
+      "type": "tree",
+      "pos": [
+        8,
+        29
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-20",
+      "type": "tree",
+      "pos": [
+        4,
+        18
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-21",
+      "type": "tree",
+      "pos": [
+        19,
+        20
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-22",
+      "type": "tree",
+      "pos": [
+        19,
+        8
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-23",
+      "type": "tree",
+      "pos": [
+        5,
+        2
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-24",
+      "type": "tree",
+      "pos": [
+        11,
+        2
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "pillar-4-26",
+      "type": "pillar",
+      "pos": [
+        4,
+        26
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-8-26",
+      "type": "pillar",
+      "pos": [
+        8,
+        26
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-6-3",
+      "type": "pillar",
+      "pos": [
+        6,
+        3
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-10-3",
+      "type": "pillar",
+      "pos": [
+        10,
+        3
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-29",
+      "type": "city_prop",
+      "variant": "pizza_cart",
+      "pos": [
+        4,
+        27
+      ],
+      "rotation": -90,
+      "solid": true
+    },
+    {
+      "id": "prop-30",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        8,
+        28
+      ],
+      "rotation": 90,
+      "solid": true
+    },
+    {
+      "id": "prop-31",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        18,
+        20
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-32",
+      "type": "city_prop",
+      "variant": "newsstand",
+      "pos": [
+        11,
+        4
+      ],
+      "rotation": 90,
+      "solid": true
+    },
+    {
+      "id": "prop-33",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        5,
+        4
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-34",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        3,
+        17
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-35",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        9,
+        17
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-36",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        21,
+        20
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-37",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        21,
+        10
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-38",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        6,
+        9
+      ],
+      "rotation": 0,
+      "solid": true
+    }
+  ],
+  "traffic": [],
+  "crossings": [],
+  "checkpoints": [
+    [
+      18,
+      19
+    ]
+  ],
+  "signs": [
+    {
+      "pos": [
+        6,
+        27
+      ],
+      "text": "North, then right. Shift brakes on ice. Tan patches give you grip."
+    },
+    {
+      "pos": [
+        6,
+        18
+      ],
+      "text": "Right through the cups or around the cart. Watch where it turns."
+    },
+    {
+      "pos": [
+        18,
+        19
+      ],
+      "text": "North past the pair, then left. Let a skater clear the curve before you follow."
+    },
+    {
+      "pos": [
+        16,
+        8
+      ],
+      "text": "Turn left. Look for an open cup lane to the north."
+    }
+  ],
+  "draw_distance": 25,
+  "city_journey": {
+    "movement": "walk",
+    "ice": [
+      {
+        "rect": [
+          1,
+          1,
+          23,
+          29
+        ]
+      }
+    ],
+    "bridges": [],
+    "ramps": [],
+    "rails": [],
+    "buildings": [
+      {
+        "rect": [
+          1,
+          1,
+          3,
+          6
+        ],
+        "height": 4.6
+      },
+      {
+        "rect": [
+          13,
+          1,
+          17,
+          3
+        ],
+        "height": 3.5
+      },
+      {
+        "rect": [
+          19,
+          2,
+          23,
+          5
+        ],
+        "height": 5.6
+      },
+      {
+        "rect": [
+          2,
+          10,
+          6,
+          13
+        ],
+        "height": 3.7
+      },
+      {
+        "rect": [
+          9,
+          11,
+          12,
+          13
+        ],
+        "height": 2.6
+      },
+      {
+        "rect": [
+          11,
+          25,
+          14,
+          29
+        ],
+        "height": 3.4
+      },
+      {
+        "rect": [
+          17,
+          24,
+          22,
+          27
+        ],
+        "height": 4.8
+      }
+    ],
+    "parks": [],
+    "islands": [
+      {
+        "rect": [
+          4,
+          26,
+          8,
+          29
+        ]
+      },
+      {
+        "rect": [
+          4,
+          18,
+          6,
+          19
+        ]
+      },
+      {
+        "rect": [
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "rect": [
+          17,
+          8,
+          19,
+          9
+        ]
+      },
+      {
+        "rect": [
+          7,
+          7,
+          8,
+          8
+        ]
+      },
+      {
+        "rect": [
+          5,
+          2,
+          11,
+          4
+        ]
+      },
+      {
+        "rect": [
+          1,
+          18,
+          1,
+          26
+        ]
+      },
+      {
+        "rect": [
+          11,
+          23,
+          14,
+          24
+        ]
+      },
+      {
+        "rect": [
+          23,
+          12,
+          23,
+          18
+        ]
+      }
+    ]
+  },
+  "park_encounters": [
+    {
+      "id": "centre-pair",
+      "kind": "ice_duet",
+      "pos": [
+        18,
+        14
+      ],
+      "radius": 4.7,
+      "phase": 0.7
+    }
+  ],
+  "district": "SALT THE CORNERS  •  MUNICIPAL RINK",
+  "hint": "Brake on the tan patches or carve around the skaters.",
+  "description": "Take the narrow line under the cups or slip behind the cart. Turn north past the pair, then left to the gate.",
+  "sideshow": [
+    {
+      "type": "cart",
+      "path": [
+        [
+          9,
+          19
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          16,
+          21
+        ]
+      ],
+      "speed": 3.25,
+      "phase": 0.24
+    },
+    {
+      "type": "cup",
+      "pos": [
+        10,
+        16
+      ],
+      "period": 3.2,
+      "phase": 0.69
+    },
+    {
+      "type": "cup",
+      "pos": [
+        12,
+        16
+      ],
+      "period": 3.2,
+      "phase": 0.45
+    },
+    {
+      "type": "cup",
+      "pos": [
+        14,
+        16
+      ],
+      "period": 3.2,
+      "phase": 0.21
+    },
+    {
+      "type": "cup",
+      "pos": [
+        7,
+        5
+      ],
+      "period": 2.8,
+      "phase": 0.05
+    },
+    {
+      "type": "cup",
+      "pos": [
+        8,
+        5
+      ],
+      "period": 2.8,
+      "phase": 0.39
+    },
+    {
+      "type": "cup",
+      "pos": [
+        9,
+        5
+      ],
+      "period": 2.8,
+      "phase": 0.72
+    }
+  ],
+  "tiles": [
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","water","water","water","water","water","water","water","water","water","wall","wall","wall","wall","wall","water","water","water","water","water","water","wall"],
+    ["wall","wall","wall","wall","water","floor","floor","floor","floor","floor","floor","floor","water","wall","wall","wall","wall","wall","water","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","water","floor","floor","floor","floor","floor","floor","floor","water","wall","wall","wall","wall","wall","water","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","water","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","water","water","water","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","water","water","water","floor","floor","floor","water","water","water","water","water","water","water","water","water","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","water","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","wall"],
+    ["wall","water","wall","wall","wall","wall","wall","water","water","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","floor","water","water","wall"],
+    ["wall","water","wall","wall","wall","wall","wall","water","water","wall","wall","wall","wall","water","floor","floor","floor","floor","floor","floor","floor","floor","water","water","wall"],
+    ["wall","water","wall","wall","wall","wall","wall","water","water","wall","wall","wall","wall","water","water","floor","floor","floor","floor","floor","floor","floor","water","path","wall"],
+    ["wall","water","wall","wall","wall","wall","wall","water","water","wall","wall","wall","wall","water","water","floor","floor","floor","floor","floor","floor","floor","water","path","wall"],
+    ["wall","water","water","water","water","water","water","water","water","water","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","water","path","wall"],
+    ["wall","water","water","water","water","water","water","water","water","water","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","water","path","wall"],
+    ["wall","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","path","wall"],
+    ["wall","water","water","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","water","path","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","water","floor","floor","floor","floor","floor","floor","floor","water","path","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","water","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","water","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","water","water","water","water","water","water","water","water","water","water","water","water","water","water","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","water","path","path","path","path","water","water","water","water","water","water","water","water","water","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","water","path","path","path","path","water","water","wall","wall","wall","wall","wall","wall","water","wall"],
+    ["wall","path","water","floor","floor","floor","floor","floor","floor","floor","water","wall","wall","wall","wall","water","water","wall","wall","wall","wall","wall","wall","water","wall"],
+    ["wall","path","water","water","floor","floor","floor","floor","floor","water","water","wall","wall","wall","wall","water","water","wall","wall","wall","wall","wall","wall","water","wall"],
+    ["wall","water","water","water","floor","floor","floor","floor","floor","water","water","wall","wall","wall","wall","water","water","wall","wall","wall","wall","wall","wall","water","wall"],
+    ["wall","water","water","water","floor","floor","floor","floor","floor","water","water","wall","wall","wall","wall","water","water","water","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","floor","floor","floor","floor","floor","water","water","wall","wall","wall","wall","water","water","water","water","water","water","water","water","water","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"]
+  ]
+}

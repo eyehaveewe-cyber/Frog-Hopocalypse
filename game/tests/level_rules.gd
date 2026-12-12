@@ -109,6 +109,9 @@ func run() -> void:
  app.world.map_view=false
  app.rule_notices_enabled=false
  app.open_movement_demo(3)
+ # The earlier editor fixture is unsaved. Confirm leaving it before testing the demo.
+ if app.editor_leave_open: app.finish_editor_navigation()
+ suite.check(app.level.name=="Charge Trial","Editor switched from the rules fixture to Charge Trial")
  app.playtest()
  var ok: bool=await hop(Vector2i.UP) and await hop(Vector2i.UP,true)
  for i in range(10):ok=await hop(Vector2i.UP) and ok

@@ -1,3 +1,13 @@
+# Hopán · Mixed Bill
+
+Open **Levels → Mixed Bill** or press **+** beside the set to practice any of its ten stages. Dodge runaway grocery carts, play the pea in a shell game and sidestep a monkey’s bouncing coin. Walk, ride logs, hop tile by tile, skate on ice and finish on a skateboard. All 36 earlier campaign maps remain available under their existing progression rules.
+
+**Depth of field** softens distant scenery during perspective play. Toggle it in the main menu or Pause. The map, editor and Android compatibility path stay unfiltered. See the [stage guide and tests](docs/MIXED_BILL.md).
+
+Open `game/project.godot` in Godot 4.7.2 and press F5.
+
+## Earlier updates
+
 City Journey now renders at higher resolution with 2× anti-aliasing to smooth its zoomed-out views. [Comparison and hardware tradeoff](docs/CITY_JOURNEY_ANTIALIAS.md).
 
 Frozen Blocks difficulty overhaul: four sealed traffic rooms,32 ice skaters on overlapping square circuits, and12 approach/exit roaches. The outside bypasses are closed. [Design and verification limits](docs/FROZEN_TRAFFIC_OVERHAUL.md).

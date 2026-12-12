@@ -243,6 +243,8 @@ static func validate(d: Variant, editor_snapshot: bool = false) -> String:
 		if p in seen_checkpoints or p == d.spawn or p == d.exit or p == d.get("checkpoint", []):
 			return "Checkpoints need distinct tiles away from the start and exit."
 		seen_checkpoints.append(p)
+	var sideshow_error := validate_sideshow(d, editor_snapshot)
+	if not sideshow_error.is_empty(): return sideshow_error
 	if not editor_snapshot and d.get("game_mode") == "tile" and rules.get("long_hop") == "fragments":
 		var fragment_count: int = d.objects.filter(func(obj): return obj.type == "hop_fragment").size()
 		if reachable(d) and not reachable(d, false):
@@ -257,8 +259,98 @@ static func validate(d: Variant, editor_snapshot: bool = false) -> String:
 				return "The first required long hop needs three fragments reachable by short hops before the gap. Move fragments onto the starting side or open a short-hop route."
 	var journey_error := validate_city_journey(d)
 	if not journey_error.is_empty(): return journey_error
+	var pitch_error := validate_pitches(d, editor_snapshot)
+	if not pitch_error.is_empty(): return pitch_error
 	var streetlife_error := validate_streetlife(d)
 	return validate_traffic(d) if streetlife_error.is_empty() else streetlife_error
+
+static func validate_pitches(d: Dictionary, editor_snapshot: bool) -> String:
+	if not d.has("pitches"): return ""
+	if not d.pitches is Array or d.pitches.size() > 8:
+		return "A level supports up to eight coin throwers."
+	if d.pitches.is_empty(): return ""
+	if d.get("game_mode", "hopan") != "hopan" or not d.get("city_journey", {}).is_empty():
+		return "Use coin throwers on flat, continuous stages."
+	var reserved := {}
+	for point in [d.spawn,d.exit,d.get("checkpoint", d.spawn)] + d.get("checkpoints", []):
+		reserved[Vector2i(point[0],point[1])] = true
+	for pitch in d.pitches:
+		if not pitch is Dictionary: return "Expected a coin thrower."
+		for field in pitch:
+			if field not in ["pos", "target", "period", "phase"]: return "Unknown coin thrower field."
+		for point in [pitch.get("pos"),pitch.get("target")]:
+			if not point_valid(point,d.width,d.height) or point[0] != int(point[0]) or point[1] != int(point[1]):
+				return "Coin throwers and targets need whole cells inside the map."
+		var origin := Vector2i(pitch.pos[0],pitch.pos[1])
+		var target := Vector2i(pitch.target[0],pitch.target[1])
+		var dx := target.x - origin.x
+		if origin.y != target.y or absi(dx) < 2 or absi(dx) > 5:
+			return "Aim the coin two to five cells across the row."
+		if not finite_number(pitch.get("period",3.2)) or pitch.get("period",3.2) < 2.6 or pitch.get("period",3.2) > 6:
+			return "Coin throws must take 2.6 to 6 seconds."
+		if not finite_number(pitch.get("phase",0)) or pitch.get("phase",0) < 0 or pitch.get("phase",0) >= 1:
+			return "Coin throw phase must be at least zero and below one."
+		if origin.x <= 0 or origin.y <= 0 or origin.x >= d.width-1 or origin.y >= d.height-1:
+			return "Place the organ on an interior wall."
+		if not editor_snapshot and (d.tiles[origin.y][origin.x] != "wall" or reserved.has(origin)):
+			return "Seat each organ on its own wall."
+		reserved[origin] = true
+		for cell in [target, target + Vector2i(signi(dx),0)]:
+			if cell.x < 0 or cell.x >= d.width or (not editor_snapshot and (reserved.has(cell) or not spike_cell_open(d, cell))):
+				return "Keep both coin landings on separate, clear ground away from flags, start and exit."
+			reserved[cell] = true
+	return ""
+
+static func validate_sideshow(d: Dictionary, editor_snapshot: bool) -> String:
+	if not d.has("sideshow"): return ""
+	if not d.sideshow is Array or d.sideshow.size() > 24:
+		return "A level supports up to 24 cups and carts."
+	var protected_cells := {}
+	for p in [d.spawn, d.exit, d.get("checkpoint", d.spawn)] + d.get("checkpoints", []):
+		protected_cells[Vector2i(p[0], p[1])] = true
+	var cups := {}
+	for item in d.sideshow:
+		if not item is Dictionary or item.get("type") not in ["cup", "cart"]:
+			return "Sideshow obstacles must be cups or carts."
+		var cup: bool = item.type == "cup"
+		var fields := ["type", "pos", "period", "phase"] if cup else ["type", "path", "speed", "phase"]
+		for field in item:
+			if field not in fields: return "Unknown %s field: %s" % [item.type, field]
+		var phase: Variant = item.get("phase", 0)
+		if not finite_number(phase) or phase < 0 or phase >= 1:
+			return "Cup and cart starting phases must be at least zero and below one."
+		var points: Array
+		if cup:
+			if not finite_number(item.get("period")) or item.period < 1.36 or item.period > 6:
+				return "The cup cycle must last 1.36–6 seconds."
+			points = [item.get("pos")]
+		else:
+			if not editor_snapshot and d.get("game_mode") == "tile": return "Carts need continuous movement."
+			if not finite_number(item.get("speed")) or item.speed < 0.75 or item.speed > 6:
+				return "Cart speed must be 0.75–6 tiles per second."
+			if not item.get("path") is Array or item.path.size() < 2 or item.path.size() > 10:
+				return "A cart needs 2–10 path points."
+			points = item.path
+		var previous := Vector2i.ZERO
+		for i in points.size():
+			var p: Variant = points[i]
+			if not point_valid(p, d.width, d.height) or p[0] != int(p[0]) or p[1] != int(p[1]):
+				return "Cups and cart paths need whole cells inside the map."
+			var cell := Vector2i(p[0], p[1])
+			if cup:
+				if cups.has(cell): return "Place only one cup per tile."
+				cups[cell] = true
+			if i == 0: previous = cell
+			var offset := cell - previous
+			if i > 0 and (offset == Vector2i.ZERO or (offset.x != 0 and offset.y != 0)):
+				return "A cart needs distinct consecutive points joined by straight cardinal segments."
+			if not editor_snapshot:
+				for j in range(absi(offset.x) + absi(offset.y) + 1):
+					var tile := previous + offset.sign() * j
+					if protected_cells.has(tile) or not spike_cell_open(d, tile):
+						return "Keep cups and cart paths on clear dry tiles off the start, exit and checkpoints."
+			previous = cell
+	return ""
 
 static func checkpoint_open(d: Dictionary, p: Array, allow_road: bool = false) -> bool:
 	if not point_valid(p, int(d.width), int(d.height)) or d.tiles[int(p[1])][int(p[0])] in (["wall", "cheese_wall", "water"] if allow_road else ["wall", "cheese_wall", "water", "road"]):

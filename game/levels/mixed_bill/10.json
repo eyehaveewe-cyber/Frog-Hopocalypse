@@ -1,0 +1,837 @@
+{
+  "version": 1,
+  "name": "Fare Beater",
+  "theme": "nyc",
+  "width": 29,
+  "height": 39,
+  "spawn": [
+    13,
+    35
+  ],
+  "exit": [
+    15,
+    4
+  ],
+  "objects": [
+    {
+      "id": "pillar-11-37",
+      "type": "pillar",
+      "pos": [
+        11,
+        37
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-15-37",
+      "type": "pillar",
+      "pos": [
+        15,
+        37
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-8-29",
+      "type": "pillar",
+      "pos": [
+        8,
+        29
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-19-29",
+      "type": "pillar",
+      "pos": [
+        19,
+        29
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-8-17",
+      "type": "pillar",
+      "pos": [
+        8,
+        17
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-19-18",
+      "type": "pillar",
+      "pos": [
+        19,
+        18
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-14-3",
+      "type": "pillar",
+      "pos": [
+        14,
+        3
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "pillar-24-3",
+      "type": "pillar",
+      "pos": [
+        24,
+        3
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "decoration-12-36",
+      "type": "decoration",
+      "pos": [
+        12,
+        36
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "decoration-14-36",
+      "type": "decoration",
+      "pos": [
+        14,
+        36
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "decoration-14-4",
+      "type": "decoration",
+      "pos": [
+        14,
+        4
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "decoration-14-5",
+      "type": "decoration",
+      "pos": [
+        14,
+        5
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "tree-12",
+      "type": "tree",
+      "pos": [
+        9,
+        37
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-13",
+      "type": "tree",
+      "pos": [
+        18,
+        37
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-14",
+      "type": "tree",
+      "pos": [
+        7,
+        27
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-15",
+      "type": "tree",
+      "pos": [
+        19,
+        27
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-16",
+      "type": "tree",
+      "pos": [
+        7,
+        14
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-17",
+      "type": "tree",
+      "pos": [
+        25,
+        14
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-18",
+      "type": "tree",
+      "pos": [
+        15,
+        2
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "tree-19",
+      "type": "tree",
+      "pos": [
+        25,
+        6
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "prop-20",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        11,
+        30
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-21",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        15,
+        30
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-22",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        11,
+        26
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-23",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        15,
+        26
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-24",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        21,
+        11
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-25",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        23,
+        11
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-26",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        21,
+        6
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-27",
+      "type": "city_prop",
+      "variant": "traffic_cone",
+      "pos": [
+        23,
+        6
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-28",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        9,
+        35
+      ],
+      "rotation": -90,
+      "solid": true
+    },
+    {
+      "id": "prop-29",
+      "type": "city_prop",
+      "variant": "newsstand",
+      "pos": [
+        17,
+        35
+      ],
+      "rotation": 90,
+      "solid": true
+    },
+    {
+      "id": "prop-30",
+      "type": "city_prop",
+      "variant": "trash_can",
+      "pos": [
+        18,
+        34
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-31",
+      "type": "city_prop",
+      "variant": "pizza_cart",
+      "pos": [
+        24,
+        17
+      ],
+      "rotation": 90,
+      "solid": true
+    },
+    {
+      "id": "prop-32",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        25,
+        15
+      ],
+      "rotation": 90,
+      "solid": true
+    },
+    {
+      "id": "prop-33",
+      "type": "city_prop",
+      "variant": "newsstand",
+      "pos": [
+        24,
+        2
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-34",
+      "type": "city_prop",
+      "variant": "bench",
+      "pos": [
+        21,
+        2
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "prop-35",
+      "type": "city_prop",
+      "variant": "mailbox",
+      "pos": [
+        16,
+        6
+      ],
+      "rotation": 0,
+      "solid": true
+    },
+    {
+      "id": "closing-lap",
+      "type": "skater",
+      "pos": [
+        19,
+        5.8
+      ],
+      "rotation": 0,
+      "solid": false,
+      "speed": 4.4,
+      "variant": 1,
+      "route": [
+        {
+          "pos": [
+            19,
+            5.8
+          ],
+          "height": 0,
+          "trick": "push"
+        },
+        {
+          "pos": [
+            19,
+            2.2
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            20,
+            2.2
+          ],
+          "height": 0,
+          "trick": "cruise"
+        },
+        {
+          "pos": [
+            20,
+            5.8
+          ],
+          "height": 0,
+          "trick": "push"
+        }
+      ]
+    }
+  ],
+  "traffic": [
+    {
+      "row": 25,
+      "columns": [
+        1,
+        27
+      ],
+      "direction": 1,
+      "speed": 6.5,
+      "spacing": 13,
+      "offset": 2.5,
+      "vehicles": [
+        "taxi",
+        "sedan"
+      ]
+    },
+    {
+      "row": 24,
+      "columns": [
+        1,
+        27
+      ],
+      "direction": -1,
+      "speed": 5.2,
+      "spacing": 14,
+      "offset": 8,
+      "vehicles": [
+        "truck",
+        "sedan"
+      ]
+    },
+    {
+      "row": 22,
+      "columns": [
+        1,
+        27
+      ],
+      "direction": 1,
+      "speed": 7.2,
+      "spacing": 12,
+      "offset": 5.5,
+      "vehicles": [
+        "bus",
+        "taxi"
+      ]
+    },
+    {
+      "row": 21,
+      "columns": [
+        1,
+        27
+      ],
+      "direction": -1,
+      "speed": 6.6,
+      "spacing": 14,
+      "offset": 3.0,
+      "vehicles": [
+        "taxi",
+        "truck"
+      ]
+    }
+  ],
+  "crossings": [
+    16,
+    18
+  ],
+  "checkpoints": [
+    [
+      16,
+      16
+    ]
+  ],
+  "signs": [
+    {
+      "pos": [
+        13,
+        35
+      ],
+      "text": "Left for the blue rail. Right for the street. Jump the cart or cross behind it."
+    },
+    {
+      "pos": [
+        10,
+        30
+      ],
+      "text": "Hold G or Grind along the blue approach. Stay on the rail above traffic."
+    },
+    {
+      "pos": [
+        16,
+        28
+      ],
+      "text": "Cross two lanes at a time. Brake on the yellow median or ride a clear gap."
+    },
+    {
+      "pos": [
+        16,
+        16
+      ],
+      "text": "Right to the gold strip. Turn north and build speed for the ramp."
+    },
+    {
+      "pos": [
+        22,
+        13
+      ],
+      "text": "Keep pushing north. Let the ramp launch you, then brake and turn left."
+    },
+    {
+      "pos": [
+        22,
+        4
+      ],
+      "text": "Left for the last train. Pick a cup or jump it."
+    }
+  ],
+  "draw_distance": 25,
+  "city_journey": {
+    "movement": "skate",
+    "ice": [],
+    "bridges": [],
+    "ramps": [
+      {
+        "from": [
+          22,
+          12
+        ],
+        "to": [
+          22,
+          10
+        ],
+        "rise": 0.9,
+        "landing": [
+          22,
+          6
+        ]
+      }
+    ],
+    "rails": [
+      {
+        "entry": [
+          10,
+          30
+        ],
+        "from": [
+          10,
+          27
+        ],
+        "to": [
+          10,
+          19
+        ],
+        "exit": [
+          10,
+          16
+        ],
+        "height": 2.6
+      }
+    ],
+    "buildings": [
+      {
+        "rect": [
+          2,
+          2,
+          6,
+          6
+        ],
+        "height": 6.1
+      },
+      {
+        "rect": [
+          8,
+          2,
+          12,
+          4
+        ],
+        "height": 4.5
+      },
+      {
+        "rect": [
+          2,
+          7,
+          5,
+          10
+        ],
+        "height": 3.8
+      },
+      {
+        "rect": [
+          12,
+          18,
+          14,
+          19
+        ],
+        "height": 1.8
+      },
+      {
+        "rect": [
+          12,
+          27,
+          14,
+          29
+        ],
+        "height": 2.4
+      },
+      {
+        "rect": [
+          23,
+          32,
+          26,
+          36
+        ],
+        "height": 5.1
+      },
+      {
+        "rect": [
+          2,
+          34,
+          6,
+          36
+        ],
+        "height": 4.8
+      },
+      {
+        "rect": [
+          25,
+          10,
+          27,
+          12
+        ],
+        "height": 3.4
+      }
+    ],
+    "parks": [],
+    "islands": []
+  },
+  "park_encounters": [],
+  "district": "FARE BEATER  •  LAST TRAIN",
+  "hint": "Hold Grind on the blue approach or cross at street level. Take the gold ramp at speed.",
+  "description": "Choose the elevated rail or the street. Bank right, launch north over the wall and catch the last train.",
+  "tile_colors": {
+    "10,27": "70b5ff",
+    "10,28": "70b5ff",
+    "10,29": "70b5ff",
+    "10,30": "70b5ff",
+    "10,31": "70b5ff",
+    "10,32": "70b5ff",
+    "10,15": "70b5ff",
+    "10,16": "70b5ff",
+    "10,17": "70b5ff",
+    "10,18": "70b5ff",
+    "10,19": "70b5ff",
+    "16,26": "ffab79",
+    "16,27": "ffab79",
+    "16,28": "ffab79",
+    "16,29": "ffab79",
+    "16,30": "ffab79",
+    "16,31": "ffab79",
+    "16,32": "ffab79",
+    "16,15": "ffab79",
+    "16,16": "ffab79",
+    "16,17": "ffab79",
+    "16,18": "ffab79",
+    "16,19": "ffab79",
+    "16,20": "ffab79",
+    "7,23": "efdb9e",
+    "9,23": "efdb9e",
+    "11,23": "efdb9e",
+    "13,23": "efdb9e",
+    "15,23": "efdb9e",
+    "17,23": "efdb9e",
+    "19,23": "efdb9e",
+    "22,4": "ffcb61",
+    "22,5": "ffcb61",
+    "22,6": "ffcb61",
+    "22,7": "ffcb61",
+    "22,8": "ffcb61",
+    "22,9": "ffcb61",
+    "22,10": "ffcb61",
+    "22,11": "ffcb61",
+    "22,12": "ffcb61",
+    "22,13": "ffcb61",
+    "22,14": "ffcb61",
+    "22,15": "ffcb61",
+    "22,16": "ffcb61",
+    "20,8": "ffc161",
+    "21,8": "ffc161",
+    "23,8": "ffc161",
+    "24,8": "ffc161"
+  },
+  "sideshow": [
+    {
+      "type": "cart",
+      "path": [
+        [
+          9,
+          32
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          16,
+          34
+        ],
+        [
+          17,
+          34
+        ]
+      ],
+      "speed": 4.6,
+      "phase": 0.14
+    },
+    {
+      "type": "cart",
+      "path": [
+        [
+          17,
+          14
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          21,
+          17
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "speed": 4.3,
+      "phase": 0.38
+    },
+    {
+      "type": "cup",
+      "pos": [
+        17,
+        3
+      ],
+      "period": 3.0,
+      "phase": 0.1
+    },
+    {
+      "type": "cup",
+      "pos": [
+        17,
+        4
+      ],
+      "period": 3.0,
+      "phase": 0.43
+    },
+    {
+      "type": "cup",
+      "pos": [
+        17,
+        5
+      ],
+      "period": 3.0,
+      "phase": 0.76
+    }
+  ],
+  "tiles": [
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","water","water","water","water","water","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","water","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","water","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","water","water","water","water","water","water","water","water","water","water","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","water","water","water","water","water","water","water","water","water","water","wall","wall","wall","path","path","path","path","path","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","water","water","water","water","water","water","water","water","water","water","wall","wall","wall","path","path","path","path","path","wall","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","wall","wall","wall","path","path","path","path","path","wall","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","water","wall","wall","wall","path","path","path","path","path","wall","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","wall","wall","wall","path","path","path","path","path","water","water","water","water","water","water","water","water","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","path","path","path","water","water","water","water","water","water","water","water","wall"],
+    ["wall","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","wall"],
+    ["wall","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","wall"],
+    ["wall","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","road","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","water","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","wall","wall","wall","path","path","path","path","path","wall","water","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","wall","wall","wall","path","path","path","path","path","wall","water","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","wall","wall","wall","path","path","path","path","path","wall","water","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","wall","wall","wall","path","path","path","path","path","wall","water","water","water","water","water","water","water","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","water","water","water","water","water","water","path","path","path","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","path","path","path","path","path","path","path","path","path","path","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"],
+    ["wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall","wall"]
+  ]
+}

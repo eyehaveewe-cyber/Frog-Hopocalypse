@@ -212,6 +212,8 @@ func advance(delta: float, input: Vector2, big: bool) -> void:
  var ticking = not linked or jumping
  if not ticking:
   return
+ # Clip the final partial frame so linked cups always advance exactly one hop.
+ var sideshow_delta := minf(delta, HOP_TIME - hop_time) if linked else delta
  world.elapsed += delta
  if not linked:
   beat_clock += delta
@@ -249,6 +251,7 @@ func advance(delta: float, input: Vector2, big: bool) -> void:
   if mover.kind == "patrol_car":
    mover.segments.append({"from":mover.previous,"to":mover.node.position,"vertical":mover.vertical})
  var protected = airborne()
+ if world.check_sideshow(sideshow_delta,last_player,protected): return
  world.spikes.advance(delta,last_player,world.player.position,protected,true)
  if not world.result.is_empty(): return
  if not protected and world.crossing.traffic_hit(last_player,world.player.position):

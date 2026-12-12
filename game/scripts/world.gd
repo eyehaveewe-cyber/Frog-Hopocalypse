@@ -20,6 +20,10 @@ const Roach = preload("res://scripts/roach.gd")
 const Skater = preload("res://scripts/skater.gd")
 const CityJourney = preload("res://scripts/city_journey.gd")
 const ParkHazards = preload("res://scripts/park_hazards.gd")
+const Sideshow = preload("res://scripts/sideshow.gd")
+const PennyPitch = preload("res://scripts/penny_pitch.gd")
+var penny_pitch: Node3D
+var sideshow: Node3D
 var traffic: Node3D
 var journey: Node3D
 var park_hazards: Node3D
@@ -35,6 +39,11 @@ var emitters: Array = []
 var projectiles: Array = []
 var effects: Array = []
 var camera: Camera3D
+var focus_quad: MeshInstance3D
+var background_focus := true:
+	set(enabled):
+		background_focus = enabled
+		update_background_focus()
 var active := false
 var editing := false
 var halted := false
@@ -102,6 +111,33 @@ func _ready() -> void:
 	camera.current = true
 	add_child(camera)
 
+func update_background_focus() -> void:
+	# Skip the pass entirely on the shader-free Android fallback and flat maps.
+	var enabled := background_focus and not Art.compatibility_mode and is_instance_valid(camera) and camera.projection == Camera3D.PROJECTION_PERSPECTIVE
+	if not enabled:
+		if is_instance_valid(focus_quad):
+			focus_quad.hide()
+		return
+	if not is_instance_valid(focus_quad):
+		var quad := QuadMesh.new()
+		quad.size = Vector2(2, 2)
+		var material := ShaderMaterial.new()
+		material.shader = preload("res://shaders/background_focus.gdshader")
+		# Composite the opaque view before translucent markers and effects.
+		material.render_priority = Material.RENDER_PRIORITY_MIN
+		focus_quad = MeshInstance3D.new()
+		focus_quad.name = "BackgroundFocus"
+		focus_quad.mesh = quad
+		focus_quad.material_override = material
+		focus_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		focus_quad.position.z = -1.0
+		camera.add_child(focus_quad)
+	# Keep at least five cells ahead clear, including the higher city camera.
+	var high_camera := is_instance_valid(journey)
+	focus_quad.material_override.set_shader_parameter("sharp_until", 21.0 if high_camera else 16.5)
+	focus_quad.material_override.set_shader_parameter("falloff", 5.0 if high_camera else 12.0)
+	focus_quad.show()
+
 func cell_position(p: Array) -> Vector3:
 	return Vector3((float(p[0]) - (level.width - 1) * 0.5) * CELL, 0, (float(p[1]) - (level.height - 1) * 0.5) * CELL)
 
@@ -138,6 +174,8 @@ func load_level(data: Dictionary, edit: bool = false, hat: Variant = "pharaoh", 
 	long_hop_input = false
 	journey = null
 	park_hazards = null
+	sideshow = null
+	penny_pitch = null
 	claimed_checkpoints.clear()
 	checkpoint_flags.clear()
 	critters.clear()
@@ -343,6 +381,14 @@ func load_level(data: Dictionary, edit: bool = false, hat: Variant = "pharaoh", 
 		park_hazards = ParkHazards.new()
 		geometry.add_child(park_hazards)
 		park_hazards.setup(level, self)
+	if not level.get("pitches", []).is_empty():
+		penny_pitch = PennyPitch.new()
+		geometry.add_child(penny_pitch)
+		penny_pitch.setup(self, level.pitches)
+	if not level.get("sideshow", []).is_empty():
+		sideshow = Sideshow.new()
+		geometry.add_child(sideshow)
+		sideshow.setup(level, self)
 	if edit:
 		var start := Art.cylinder(geometry, 0.65, 0.65, 0.025, player.position + Vector3(0, 0.015, 0), Color("90b88b"))
 		start.name = "StartMarker"
@@ -360,6 +406,8 @@ func load_level(data: Dictionary, edit: bool = false, hat: Variant = "pharaoh", 
 	var excluded: Array = [player, cursor, gate, route_root, crossing, spikes, landmarks, backdrops, underlay, traffic] + critters + skaters
 	if is_instance_valid(journey): excluded.append(journey)
 	if is_instance_valid(park_hazards): excluded.append(park_hazards)
+	if is_instance_valid(sideshow): excluded.append(sideshow)
+	if is_instance_valid(penny_pitch): excluded.append(penny_pitch)
 	for pickup in hop_pickups: excluded.append(pickup.node)
 	for emitter in emitters:
 		excluded.append(emitter.model)
@@ -409,6 +457,7 @@ func fit_camera() -> void:
 		camera_target = player.position + Vector3(0, 0.25, -2.0)
 	update_draw_range()
 	update_camera(1.0)
+	update_background_focus()
 	if is_instance_valid(landmarks): landmarks.update_lod()
 	if is_instance_valid(backdrops): backdrops.configure_view()
 
@@ -568,6 +617,10 @@ func _physics_process(delta: float) -> void:
 		if is_instance_valid(journey): journey.step(delta,input_vector,long_hop_input,brake_input,grind_input)
 		else: player.step(delta, input_vector)
 		update_camera(minf(1, delta * 8))
+	if check_sideshow(delta, previous_player, false): return
+	if is_instance_valid(penny_pitch):
+		penny_pitch.advance(delta, previous_player, player.position)
+		if not result.is_empty(): return
 	traffic.step(delta)
 	if traffic.hits_player(previous_player,player.position):
 		finish("SQUISHED!")
@@ -639,6 +692,14 @@ func _physics_process(delta: float) -> void:
 			projectiles.remove_at(i)
 	if player.position.distance_to(cell_position(level.exit)) < 0.65:
 		finish("LEVEL COMPLETE!")
+
+func check_sideshow(delta: float, before: Vector3, airborne: bool) -> bool:
+	if sideshow == null: return false
+	var hit: String = sideshow.advance(delta, before, player.position, airborne)
+	if hit.is_empty(): return false
+	death_cause = hit
+	finish("CAUGHT!" if hit == "cup" else "CARTED!")
+	return true
 
 func update_level_hint() -> void:
 	var closest := CELL * 3.5

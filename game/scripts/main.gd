@@ -32,8 +32,17 @@ const SYNC_LEVELS = ["res://levels/your_move/one_step_ahead.json", "res://levels
 const NYC_LEVELS = ["res://levels/nyc_01_central_park.json", "res://levels/nyc_02_brownstone_blocks.json", "res://levels/nyc_03_east_river_piers.json", "res://levels/nyc_04_broadway.json", "res://levels/nyc_05_midtown_rush_hour.json", "res://levels/nyc_06_brooklyn_skate_circle.json"]
 const STREETLIFE_LEVELS = ["res://levels/streetlife_01_stoop_patrol.json", "res://levels/streetlife_02_newsstand_weave.json", "res://levels/streetlife_03_ferry_railwalk.json", "res://levels/streetlife_04_banked_boulevard.json", "res://levels/streetlife_05_sanitation_courts.json", "res://levels/streetlife_06_block_party.json"]
 const JOURNEY_LEVELS = ["res://levels/city_journey_01_blocks_park.json", "res://levels/city_journey_02_skate_escape.json", "res://levels/city_journey_03_frozen_blocks.json"]
+const MIXED_LEVELS = [
+	"res://levels/mixed_bill/01.json", "res://levels/mixed_bill/02.json",
+	"res://levels/mixed_bill/03.json", "res://levels/mixed_bill/04.json",
+	"res://levels/mixed_bill/05.json", "res://levels/mixed_bill/06.json",
+	"res://levels/mixed_bill/07.json", "res://levels/mixed_bill/08.json",
+	"res://levels/mixed_bill/09.json", "res://levels/mixed_bill/10.json",
+]
+var mixed_clears: Array = []
+var background_focus := true
 var city_progress := {"nyc": [], "streetlife": [], "city_journey": []}
-const SET_TITLES = {"baby": "Baby Mode", "human": HUMAN_TITLE, "bonus": "Bonus", "tile": "Tile Hop", "sync": "Moves When You Move", "nyc": "New York City", "streetlife": "NYC Streetlife", "city_journey": "City Journey"}
+const SET_TITLES = {"baby": "Baby Mode", "mixed": "Mixed Bill", "human": HUMAN_TITLE, "bonus": "Bonus", "tile": "Tile Hop", "sync": "Moves When You Move", "nyc": "New York City", "streetlife": "NYC Streetlife", "city_journey": "City Journey"}
 const HAT_NAMES = {"none": "No hat", "pharaoh": "Pharaoh headdress", "baby": "Baby frog hat", "hourglass": "Hourglass pyramid hat", "morning": "Morning suit + top hat"}
 const INK = Color("f7f0d8")
 const MUTED = Color("b7c8b9")
@@ -493,6 +502,7 @@ func build_ui() -> void:
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	view_container.add_child(view)
 	world = World.new()
+	world.background_focus = background_focus
 	world.touch_mode = mobile_ui
 	view.add_child(world)
 	world.finished.connect(on_finished)
@@ -706,6 +716,7 @@ func show_menu() -> void:
 	menu_sound_toggle.button_pressed = sound_enabled
 	menu_sound_toggle.toggled.connect(set_sound_enabled)
 	overlay_box.add_child(menu_sound_toggle)
+	add_focus_toggle()
 	button(overlay_box, "Hop feel comparison", show_hop_comparison)
 	button(overlay_box, "Level editor · Create a maze", func(): enter_editor())
 	skin_button = button(overlay_box, "Skin: " + skin.replace("_", " ").capitalize(), toggle_skin)
@@ -739,6 +750,18 @@ func show_menu() -> void:
 		call_deferred("focus_splash_action")
 	joystick.hide()
 
+func add_focus_toggle() -> void:
+	if compatibility_mode: return
+	var toggle := CheckButton.new()
+	toggle.text = "Depth of field"
+	toggle.tooltip_text = "Soften distant scenery in 3D. Map and editor stay sharp."
+	toggle.button_pressed = background_focus
+	toggle.toggled.connect(func(enabled: bool):
+		background_focus = enabled
+		world.background_focus = enabled
+		save_profile())
+	overlay_box.add_child(toggle)
+
 func show_levels() -> void:
 	reset_overlay("Levels", "Start with Baby Mode, or choose a level set below.")
 	button(overlay_box,"Back",show_menu)
@@ -748,7 +771,9 @@ func show_levels() -> void:
 			paragraph(overlay_box,str(SET_TITLES[key])+" · Complete "+("Baby Mode" if key == "human" else HUMAN_TITLE)+" to unlock.")
 		else:
 			var description := "%d levels · %d cleared" % [paths_for_set(key).size(),progress_for_set(key).size()]
-			if key in ["nyc", "streetlife"]:
+			if key == "mixed":
+				description += " · Crossings, tile hops, ice & skate"
+			elif key in ["nyc", "streetlife"]:
 				description += " · timing & route planning"
 			elif key == "city_journey":
 				description += " · City & park → Frozen Blocks → Skate Escape"
@@ -786,6 +811,8 @@ func change_hop_rule(key: String, value: Variant) -> void:
 func show_level_rules(only_new: bool = false) -> void:
 	if rule_notice_open or mode not in ["play", "test"] or not world.result.is_empty(): return
 	var cards := LevelRules.cards(level)
+	if not only_new:
+		cards.append_array(LevelRules.obstacle_cards(level))
 	if only_new:
 		cards = cards.filter(func(card): return card.id not in seen_rule_ids)
 		if cards.is_empty(): return
@@ -898,10 +925,10 @@ func campaign_paths() -> Array:
 	return paths_for_set(campaign_set)
 
 func play_builtin(index: int, set_key: String = "baby") -> void:
-	if load_builtin(index, set_key):
+	if load_builtin(index, set_key, false):
 		start_play(false)
 
-func load_builtin(index: int, set_key: String = "baby") -> bool:
+func load_builtin(index: int, set_key: String = "baby", build_world: bool = true) -> bool:
 	if set_key not in SET_TITLES: return false
 	if set_key in ["tile", "sync"] and not tile_mode_unlocked():
 		status("Complete " + HUMAN_TITLE + " to unlock Tile Hop.")
@@ -929,7 +956,8 @@ func load_builtin(index: int, set_key: String = "baby") -> bool:
 	redo_stack.clear()
 	selection = ""
 	deaths = 0
-	world.load_level(level, false, hat, skin)
+	# When starting immediately, start_play builds this same scene once.
+	if build_world: world.load_level(level, false, hat, skin)
 	sync_editor()
 	return true
 
@@ -971,7 +999,7 @@ func start_play(from_editor: bool = true) -> void:
 	status(level.name + (" · Reach checkpoints to save your place for retries." if level.has("checkpoint") or not level.get("checkpoints", []).is_empty() else " · WASD / arrows to move. M: map. R: retry."))
 	reset_touch()
 	if level.has("hint"): status(level.name+" · "+str(level.hint))
-	if level.get("game_mode") == "tile":
+	if level.get("game_mode") == "tile" and not (campaign_level and campaign_set == "mixed"):
 		status("Tile Hop · arrows / WASD: one tile · Space / Long hop, then a direction: two · Walls block both." + (" Move with me: stop to freeze hazards." if level.get("move_with_me",false) else ""))
 	start_announcements()
 	if rule_notices_enabled:
@@ -1096,25 +1124,52 @@ func update_result_presentation() -> void:
 		pending_result = ""
 		return
 	var delay := 2.2 if pending_result == "LEVEL COMPLETE!" else 1.6
+	if campaign_level and campaign_set == "mixed":
+		delay = 0.85 if pending_result == "LEVEL COMPLETE!" else 0.52
 	if world.result_time < delay or world.halted or overlay.visible:
 		return
 	var reason := pending_result
 	pending_result = ""
 	present_result(reason, pending_set_complete, pending_earned_hat)
 
+func retry_hint(reason: String) -> String:
+	match reason:
+		"CARTED!": return "The cart turns at the skid marks. Cut behind it."
+		"CAUGHT!": return "You’re the pea. Leave the ring before it closes."
+		"SHORTCHANGED!": return "The coin bounces once. Watch both landings."
+		"CROAKED!": return "That critter had other plans."
+		"SPLASHED!":
+			if world.tile_rules != null: return "Long hop over water and land on dry ground."
+			if level.objects.any(func(o): return o.type == "log"): return "Ride the logs to stay above the water."
+			return "Keep to the dry banks."
+		"HIT!": return "Ancient security systems still work."
+		"SQUISHED!": return "Wait on the bank for a wider gap in traffic."
+		"SPIKED!": return "Watch the copper track before the spike ball slams."
+		"SKATED OVER!": return "Cross behind a skater as they turn."
+	return ""
+
 func present_result(reason: String, set_complete: bool, earned_hat: bool) -> void:
 	var complete_title: String = str(SET_TITLES.get(campaign_set, "Level")).to_upper() + " COMPLETE!"
 	reset_overlay(complete_title if set_complete else reason, "%.1f seconds  ·  %d deaths" % [world.elapsed, deaths])
 	if mode == "test": button(overlay_box, "Back to editor", return_to_editor)
 	if reason != "LEVEL COMPLETE!":
-		paragraph(overlay_box, {"CROAKED!": "That critter had other plans.", "SPLASHED!": "Ride the logs to stay above the water.", "HIT!": "Ancient security systems still work.", "SQUISHED!": "Wait on the bank for a wider gap in traffic.", "SPIKED!": "Watch the copper track before the spike ball slams."}.get(reason, ""))
+		paragraph(overlay_box, retry_hint(reason))
 	else:
-		paragraph(overlay_box, "One small frog. One magnificent escape.")
+		if campaign_level and campaign_set == "mixed":
+			if next_campaign_index() >= 0:
+				var upcoming := Data.load_json(MIXED_LEVELS[next_campaign_index()])
+				paragraph(overlay_box, "Up next · " + upcoming.name)
+				paragraph(overlay_box, upcoming.hint)
+		else:
+			paragraph(overlay_box, "One small frog. One magnificent escape.")
 		if campaign_level and campaign_set == "city_journey" and builtin_index == 0:
 			paragraph(overlay_box, "Frozen Blocks and Skate Escape unlocked! Next: a whole frozen district.")
 		if mode == "play" and campaign_level:
 			if set_complete:
-				if campaign_set == "human":
+				if campaign_set == "mixed":
+					paragraph(overlay_box, "All ten acts cleared.")
+					button(overlay_box, "Replay Mixed Bill", func(): play_builtin(0, "mixed"), true)
+				elif campaign_set == "human":
 					paragraph(overlay_box, "All four human-made stages cleared! Tile Hop is unlocked.")
 					button(overlay_box, "Start · Tile Hop", func(): play_builtin(0,"tile"),true)
 				elif campaign_set == "baby":
@@ -1126,12 +1181,15 @@ func present_result(reason: String, set_complete: bool, earned_hat: bool) -> voi
 				if earned_hat:
 					paragraph(overlay_box, "Unlocked: " + ("Hourglass pyramid hat" if campaign_set == "sync" else "Baby frog hat") + "! Equipped now. Press Hat to cycle your unlocked hats.")
 		if mode == "play" and campaign_level and next_campaign_index() >= 0:
-			button(overlay_box, "Next level →", func(): play_builtin(next_campaign_index(), campaign_set), true)
+			var next_button := button(overlay_box, "Next level →", func(): play_builtin(next_campaign_index(), campaign_set), true)
+			if campaign_set == "mixed": next_button.grab_focus()
 	var has_continuation := mode == "play" and campaign_level and (next_campaign_index() >= 0 or campaign_set in ["baby", "human"])
 	if not set_complete or has_continuation:
 		if reason != "LEVEL COMPLETE!":
 			paragraph(overlay_box, retry_description())
-		button(overlay_box, retry_action_text(), retry, true)
+		var retry_button := button(overlay_box, retry_action_text(), retry, true)
+		if campaign_level and campaign_set == "mixed" and reason != "LEVEL COMPLETE!":
+			retry_button.grab_focus()
 	button(overlay_box, "Menu", show_menu)
 	joystick.hide()
 
@@ -1154,6 +1212,7 @@ func show_pause_overlay() -> void:
 	joystick.hide()
 	reset_overlay("Taking a breather.", "The maze will wait. So will the critters.")
 	button(overlay_box, "Resume", toggle_pause, true)
+	add_focus_toggle()
 	if mode == "test": button(overlay_box, "Back to editor", return_to_editor)
 	paragraph(overlay_box, retry_description())
 	button(overlay_box, retry_action_text(), retry)
@@ -1250,7 +1309,7 @@ func set_exit_preview(enabled: bool) -> void:
 	save_profile()
 
 func cleared_cosmetic_levels() -> int:
-	return completed_stages.size()+completed_human_stages.size()+completed_bonus_stages.size()+completed_tile_stages.size()+completed_sync_stages.size()+city_progress.nyc.size()+city_progress.streetlife.size()
+	return completed_stages.size()+completed_human_stages.size()+completed_bonus_stages.size()+completed_tile_stages.size()+completed_sync_stages.size()+city_progress.nyc.size()+city_progress.streetlife.size()+mixed_clears.size()
 
 func available_skins() -> Array[String]:
 	var choices:Array[String]=["green"]
@@ -1307,6 +1366,8 @@ func unlock_hourglass_hat() -> void:
 func save_profile() -> void:
 	var profile := ConfigFile.new()
 	profile.set_value("city", "progress", city_progress)
+	profile.set_value("mixed_bill", "completed", mixed_clears)
+	profile.set_value("settings", "background_focus", background_focus)
 	profile.set_value("rules", "seen", seen_rule_ids)
 	profile.set_value("settings", "exit_preview", exit_preview)
 	profile.set_value("settings", "recorded_voices", sound_enabled)
@@ -1324,7 +1385,7 @@ func save_profile() -> void:
 	if OS.has_feature("web"):
 		# IndexedDB filesystem sync is asynchronous. Keep the small profile durable
 		# immediately as well, so a quick reload cannot restore an older hat/clear.
-		var payload := JSON.stringify({"version": 1, "city": city_progress, "baby": completed_stages, "human": completed_human_stages, "bonus": completed_bonus_stages, "tile": completed_tile_stages, "sync": completed_sync_stages, "last_cleared": last_cleared_stages, "hat": hat, "skin": skin, "preview": exit_preview, "sound": sound_enabled, "seen_rules": seen_rule_ids})
+		var payload := JSON.stringify({"version": 1, "city": city_progress, "mixed": mixed_clears, "background_focus": background_focus, "baby": completed_stages, "human": completed_human_stages, "bonus": completed_bonus_stages, "tile": completed_tile_stages, "sync": completed_sync_stages, "last_cleared": last_cleared_stages, "hat": hat, "skin": skin, "preview": exit_preview, "sound": sound_enabled, "seen_rules": seen_rule_ids})
 		browser_saved = bool(JavaScriptBridge.eval("(function(){try{localStorage.setItem('hopan.profile.v1', " + JSON.stringify(payload) + ");return true;}catch(e){return false;}})()", true))
 	if not file_saved and not browser_saved:
 		status("Could not save progress on this device.")
@@ -1336,6 +1397,7 @@ func load_profile() -> void:
 	completed_bonus_stages = []
 	completed_tile_stages = []
 	completed_sync_stages = []
+	mixed_clears = []
 	last_cleared_stages = {}
 	seen_rule_ids = []
 	hat = "pharaoh"
@@ -1350,6 +1412,10 @@ func load_profile() -> void:
 			var backup: Variant = Data.normalize(parsed.data) if parsed.parse(stored) == OK else null
 			if backup is Dictionary and backup.get("version") == 1 and backup.get("baby") is Array and backup.get("human") is Array and backup.get("hat") in HAT_NAMES and backup.get("preview") is bool:
 				profile.set_value("city", "progress", backup.get("city",{}))
+				if backup.get("mixed") is Array:
+					profile.set_value("mixed_bill", "completed", backup.mixed)
+				if backup.get("background_focus") is bool:
+					profile.set_value("settings", "background_focus", backup.background_focus)
 				profile.set_value("baby_mode", "completed", backup.baby)
 				profile.set_value("not_as_hard", "completed", backup.human)
 				if backup.get("bonus") is Array:
@@ -1369,6 +1435,13 @@ func load_profile() -> void:
 				browser_loaded = true
 	if not file_loaded and not browser_loaded:
 		return
+	background_focus = profile.get_value("settings", "background_focus", true) == true
+	if is_instance_valid(world): world.background_focus = background_focus
+	var saved_mixed: Variant = profile.get_value("mixed_bill", "completed", [])
+	if saved_mixed is Array:
+		for value in saved_mixed:
+			if value is int and value >= 0 and value < MIXED_LEVELS.size() and value not in mixed_clears:
+				mixed_clears.append(value)
 	var saved_city: Variant = profile.get_value("city","progress",{})
 	if saved_city is Dictionary:
 		for key in city_progress:
@@ -2652,6 +2725,7 @@ func next_campaign_index() -> int:
 func paths_for_set(set_key: String) -> Array:
 	match set_key:
 		"baby": return BUILTINS
+		"mixed": return MIXED_LEVELS
 		"human": return HUMAN_LEVELS
 		"sync": return SYNC_LEVELS
 		"tile": return TILE_LEVELS
@@ -2663,6 +2737,7 @@ func paths_for_set(set_key: String) -> Array:
 
 func progress_for_set(set_key: String = "") -> Array:
 	match campaign_set if set_key.is_empty() else set_key:
+		"mixed": return mixed_clears
 		"human": return completed_human_stages
 		"sync": return completed_sync_stages
 		"tile": return completed_tile_stages
@@ -2677,6 +2752,9 @@ func set_start_index(set_key: String) -> int:
 	var progress := progress_for_set(set_key)
 	if progress.is_empty() or progress.size() >= paths.size():
 		return 0
+	if set_key == "mixed":
+		for index in range(paths.size()):
+			if index not in progress: return index
 	return int(last_cleared_stages.get(set_key, progress[-1]))
 
 func add_set_selector(set_key: String, difficulty: String) -> void:
@@ -2686,6 +2764,8 @@ func add_set_selector(set_key: String, difficulty: String) -> void:
 	main_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	main_button.add_theme_font_size_override("font_size", 17 if mobile_ui else 20)
 	main_button.tooltip_text = "Replay your most recent clear; a complete set restarts from stage 1."
+	if set_key == "mixed":
+		main_button.tooltip_text = "Start at the first uncleared act, or replay the full bill."
 	var expand := button(header, "+", func(): pass)
 	expand.name = "Expand_" + set_key
 	expand.custom_minimum_size.x = 44
@@ -2706,5 +2786,8 @@ func add_set_selector(set_key: String, difficulty: String) -> void:
 		if not stage.is_empty():
 			var locked: bool = set_key == "city_journey" and index in [1,2] and 0 not in city_progress.city_journey
 			var stage_button := button(stages, ("Locked · " if locked else "Play · ") + str(stage.name), func(): play_builtin(index, set_key))
+			if set_key == "mixed":
+				stage_button.text = "%02d   %s%s" % [index + 1, stage.name, "   ✓" if index in mixed_clears else ""]
+				stage_button.tooltip_text = str(stage.get("hint", ""))
 			stage_button.disabled = locked
 			if locked: stage_button.tooltip_text = "Finish Blocks & Park to unlock this level."
