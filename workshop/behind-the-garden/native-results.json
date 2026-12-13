@@ -1,0 +1,120 @@
+{
+  "retry": true,
+  "safe": [
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 0
+    },
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 45
+    },
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 90
+    },
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 135
+    },
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 180
+    },
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 240
+    },
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 300
+    },
+    {
+      "cause": "",
+      "frames": 1274,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 360
+    }
+  ],
+  "shortcut": [
+    {
+      "cause": "wander",
+      "frames": 202,
+      "last": "(8, 11)",
+      "result": "CROAKED!",
+      "wait": 0
+    },
+    {
+      "cause": "",
+      "frames": 452,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 45
+    },
+    {
+      "cause": "",
+      "frames": 452,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 90
+    },
+    {
+      "cause": "",
+      "frames": 452,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 135
+    },
+    {
+      "cause": "",
+      "frames": 452,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 180
+    },
+    {
+      "cause": "wander",
+      "frames": 311,
+      "last": "(12, 11)",
+      "result": "CROAKED!",
+      "wait": 240
+    },
+    {
+      "cause": "",
+      "frames": 452,
+      "last": "(13, 6)",
+      "result": "LEVEL COMPLETE!",
+      "wait": 300
+    },
+    {
+      "cause": "wander",
+      "frames": 309,
+      "last": "(12, 11)",
+      "result": "CROAKED!",
+      "wait": 360
+    }
+  ],
+  "wanderers": true
+}
